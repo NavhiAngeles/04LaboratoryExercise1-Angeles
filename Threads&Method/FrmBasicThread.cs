@@ -17,40 +17,36 @@ namespace Threads_Method
         {
             InitializeComponent();
         }
-        public static void DoWork(string threadName)
+        class MyThreadClass
         {
-            for (int i = 1; i <= 5; i++)
-            {
-                Console.WriteLine("Thread: " + threadName + " = " + i);
-                Thread.Sleep(1000); 
-            }
-            Console.WriteLine(threadName + " has finished execution.\n");
-        }
-        class MyThreadClass { 
             public static void Thread1()
             {
-             for (int Loopcount = 1; Loopcount <= 5; Loopcount++)
+                for (int Loopcount = 0; Loopcount < 5; Loopcount++)
                 {
                     Thread thread = Thread.CurrentThread;
                     Console.WriteLine("Name of Thread: " + thread.Name + " = " + Loopcount);
                     Thread.Sleep(1500);
-                    if (Loopcount == 5)
-                    {
-                        MessageBox.Show("Thread terminated after 5 attempts.");
-                        break;
-                    }
+                   
                 }
-                
             }
-}
+        }
         private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button1_Click(object sender, EventArgs e)
         {
             Thread t = new Thread(new ThreadStart(MyThreadClass.Thread1));
             t.Name = "MyThread";
-            t.Start();
 
-            Thread ThreadA = new Thread(() => DoWork("ThreadA"));
-            Thread ThreadB = new Thread(() => DoWork("ThreadB"));
+
+            Console.WriteLine("-Before starting thread-");
+
+            Thread ThreadA = new Thread(() => MyThreadClass.Thread1());
+            ThreadA.Name = "A";
+            Thread ThreadB = new Thread(() => MyThreadClass.Thread1());
+            ThreadB.Name = "B";
 
             ThreadA.Start();
             ThreadB.Start();
@@ -58,7 +54,8 @@ namespace Threads_Method
             ThreadA.Join();
             ThreadB.Join();
 
-            Console.WriteLine("Both threads have completed execution.");
+            label1.Text = "-End of Thread-";
+            Console.WriteLine("-End of Thread-");
         }
     }
 }
