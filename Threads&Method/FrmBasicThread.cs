@@ -17,6 +17,15 @@ namespace Threads_Method
         {
             InitializeComponent();
         }
+        public static void DoWork(string threadName)
+        {
+            for (int i = 1; i <= 5; i++)
+            {
+                Console.WriteLine("Thread: " + threadName + " = " + i);
+                Thread.Sleep(1000); 
+            }
+            Console.WriteLine(threadName + " has finished execution.\n");
+        }
         class MyThreadClass { 
             public static void Thread1()
             {
@@ -31,13 +40,25 @@ namespace Threads_Method
                         break;
                     }
                 }
+                
             }
 }
         private void label1_Click(object sender, EventArgs e)
         {
-            Thread t  = new Thread(new ThreadStart(MyThreadClass.Thread1));
+            Thread t = new Thread(new ThreadStart(MyThreadClass.Thread1));
             t.Name = "MyThread";
             t.Start();
+
+            Thread ThreadA = new Thread(() => DoWork("ThreadA"));
+            Thread ThreadB = new Thread(() => DoWork("ThreadB"));
+
+            ThreadA.Start();
+            ThreadB.Start();
+
+            ThreadA.Join();
+            ThreadB.Join();
+
+            Console.WriteLine("Both threads have completed execution.");
         }
     }
 }
